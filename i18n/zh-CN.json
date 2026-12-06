@@ -1,8 +1,28 @@
 {
   "messages": {
-    "hello": "你好，{recipient}"
+    "reread.interrupt": "打断！"
   },
-  "commands": {
-    "hello": { "description": "发送问候" }
+  "config": {
+    "enabled": {
+      "description": "启用复读"
+    },
+    "need_different": {
+      "description": "要求相邻参与者不同"
+    },
+    "text_threshold": {
+      "description": "文本复读阈值"
+    },
+    "image_threshold": {
+      "description": "图片复读阈值"
+    },
+    "face_threshold": {
+      "description": "OneBot 表情复读阈值"
+    },
+    "reread_prob": {
+      "description": "复读概率（0～1）"
+    },
+    "interrupt_prob": {
+      "description": "触发后的打断概率（0～1）"
+    }
   }
 }

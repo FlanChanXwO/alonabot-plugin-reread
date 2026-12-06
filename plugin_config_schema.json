@@ -1,7 +1,44 @@
 {
-  "recipient": {
-    "type": "string",
-    "description": "Greeting recipient",
-    "default": "AlonaBot"
+  "enabled": {
+    "type": "bool",
+    "default": true,
+    "description": "Enable repetition",
+    "profile": true
+  },
+  "need_different": {
+    "type": "bool",
+    "default": true,
+    "description": "Require different consecutive senders",
+    "profile": true
+  },
+  "text_threshold": {
+    "type": "int",
+    "default": 4,
+    "description": "Matching text threshold",
+    "profile": true
+  },
+  "image_threshold": {
+    "type": "int",
+    "default": 3,
+    "description": "Matching image threshold",
+    "profile": true
+  },
+  "face_threshold": {
+    "type": "int",
+    "default": 2,
+    "description": "Matching OneBot face threshold",
+    "profile": true
+  },
+  "reread_prob": {
+    "type": "float",
+    "default": 0.8,
+    "description": "Repeat probability, from 0 to 1",
+    "profile": true
+  },
+  "interrupt_prob": {
+    "type": "float",
+    "default": 0.1,
+    "description": "Interrupt probability after triggering, from 0 to 1",
+    "profile": true
   }
 }

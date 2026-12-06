@@ -1,14 +1,14 @@
-// Package example 提供示例插件的公开构造入口。
-package example
+// Package reread 提供插件的公开构造入口。
+package reread
 
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
-	implementation "github.com/OWNER/alonabot-plugin-example/internal/example"
+	"github.com/FlanChanXwO/alonabot-plugin-reread/internal/reread"
 )
 
-// New 创建独立插件并登记全部命令。
+// New 创建独立插件并登记其处理函数与状态。
 func New() *sdk.Plugin {
 	p := sdk.NewPlugin()
-	implementation.Register(p)
+	reread.Register(p)
 	return p
 }

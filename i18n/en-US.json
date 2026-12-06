@@ -1,5 +1,5 @@
 {
   "messages": {
-    "hello": "Hello {recipient}"
+    "reread.interrupt": "Interrupted!"
   }
 }
