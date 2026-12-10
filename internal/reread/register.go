@@ -14,6 +14,7 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/media"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
+	"github.com/AlonaBot/AlonaBot/sdk/permission"
 )
 
 const repetitionPriority int32 = -10 // 复读触发后不再交给普通关键词回复。
@@ -34,12 +35,12 @@ type repeater struct {
 // Register 登记当前插件的事件、命令与独立实例状态。
 func Register(p *sdk.Plugin) {
 	r := &repeater{sessions: make(map[string]*session)}
-	p.Raw().ID("reread.message").Priority(repetitionPriority).Permission(sdk.Anyone).Handle(r.handle)
+	p.Raw().ID("reread.message").Priority(repetitionPriority).Permission(permission.Anyone).Handle(r.handle)
 }
 
-func (r *repeater) handle(c *sdk.CommandContext) error {
+func (r *repeater) handle(c *sdk.MessageContext) error {
 	payload := c.Event().Payload.(*message.CreatedPayload)
-	if !c.Config().Bool("enabled") || !c.IsGroup() || c.CommandConsumed() || payload.ToMe || len(payload.Chain) != 1 || c.Event().Actor == nil || c.Event().Actor.ExternalUserID == c.Event().AccountID {
+	if !c.Config().Bool("enabled") || !c.IsGroup() || payload.ToMe || len(payload.Chain) != 1 || c.Event().Actor == nil || c.Event().Actor.ExternalUserID == c.Event().AccountID {
 		return nil
 	}
 	segment := payload.Chain[0]
