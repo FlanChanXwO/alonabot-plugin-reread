@@ -1,5 +1,21 @@
-# 使用 复读姬
+# 消息处理与配置
 
-[README 中的复读行为与配置](../README.zh-CN.md)维护实际使用行为；所有配置字段见[配置 schema](../plugin_config_schema.json)。
+只统计群内单段消息。私聊、发给机器人的定向消息、机器人自己的消息，以及在此兜底处理器之前已被拦下的命令均不计数。各适配器实例、会话和消息类型独立计数。触发后清空本会话的三类计数；刚触发的内容不会再次触发，直到其他内容触发。状态仅在内存中，重启即清空。
 
-安装、实例许可和会话 Profile 使用 [AlonaBot 文档](https://alonabot.github.io/)。
+## 配置
+
+所有字段均支持会话 Profile，可在 WebUI 设置。完整类型和默认值见[配置声明](../plugin_config_schema.json)。
+
+| 字段 | 默认值 | 作用 |
+| --- | --- | --- |
+| `enabled` | `true` | 是否计数和回复。 |
+| `need_different` | `true` | 对同类匹配消息要求相邻发送者不同；同一人连续发送会从 1 重新计数。 |
+| `text_threshold` | `4` | 相同文字的触发阈值。 |
+| `image_threshold` | `3` | 相同图片的触发阈值。 |
+| `face_threshold` | `2` | 相同 OneBot 11 表情的触发阈值。 |
+| `reread_prob` | `0.8` | 达到阈值后，每次符合条件的匹配触发回复的概率。 |
+| `interrupt_prob` | `0.1` | 触发后用固定中文 **打断！** 替代原内容的概率。 |
+
+阈值须为正数，概率范围为 0～1。
+
+[安装与快速验证](../README.zh-CN.md) · [AlonaBot 文档](https://alonabot.github.io/)
