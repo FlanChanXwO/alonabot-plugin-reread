@@ -59,7 +59,7 @@ type candidate struct {
 func New() *sdk.Plugin {
 	p := sdk.NewPlugin()
 	handler := &repeater{sessions: make(map[string]*session)}
-	p.Raw().ID("reread.message").Priority(repetitionPriority).Permission(permission.Anyone).Handle(handler.handle)
+	p.Raw().Priority(repetitionPriority).Permission(permission.Anyone).Handle(handler.handle)
 	return p
 }
 
