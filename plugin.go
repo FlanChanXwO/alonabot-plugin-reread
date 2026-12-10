@@ -39,8 +39,8 @@ type session struct {
 	last    string // 上一次取得发送资格的指纹，即使实际发送失败也不回退。
 }
 
-// repeater 管理单个插件实例的群聊窗口。
-type repeater struct {
+// repeatState 管理单个插件实例的群聊窗口。
+type repeatState struct {
 	mu       sync.Mutex // 同时保护窗口更新与发送资格，媒体读写不持锁。
 	sessions map[string]*session
 }
@@ -58,18 +58,21 @@ type candidate struct {
 // 返回已注册的插件；每次调用都分配独立的计数窗口。
 func New() *sdk.Plugin {
 	p := sdk.NewPlugin()
-	handler := &repeater{sessions: make(map[string]*session)}
-	p.Raw().Priority(repetitionPriority).Permission(permission.Anyone).Handle(handler.handle)
+	state := &repeatState{sessions: make(map[string]*session)}
+	p.Raw().Priority(repetitionPriority).Permission(permission.Anyone).Handle(func(c *sdk.MessageContext) error {
+		return handleMessage(c, state)
+	})
 	return p
 }
 
-// handle 从单段群消息推进计数，取得发送资格后停止传播并复读或打断。
+// handleMessage 从单段群消息推进计数，取得发送资格后停止传播并复读或打断。
 //
 // 参数：
 //   - c：SDK 的消息上下文，提供本次事件、会话配置与发信接口。
+//   - state：当前插件实例的计数状态。
 //
 // 忽略或成功处理时返回 nil；指纹读取、配置校验或发送失败时返回错误。
-func (r *repeater) handle(c *sdk.MessageContext) error {
+func handleMessage(c *sdk.MessageContext, state *repeatState) error {
 	event := c.Event()
 	payload := event.Payload.(*message.CreatedPayload)
 	cfg := c.Config()
@@ -82,7 +85,7 @@ func (r *repeater) handle(c *sdk.MessageContext) error {
 		return err
 	}
 	key := event.AdapterInstanceID + "/" + event.Session
-	trigger, interrupt, err := r.reserve(key, event.Actor.ExternalUserID, item, cfg)
+	trigger, interrupt, err := state.reserve(key, event.Actor.ExternalUserID, item, cfg)
 	if err != nil || !trigger {
 		return err
 	}
@@ -149,7 +152,7 @@ func identify(ctx context.Context, segment message.Segment) (candidate, error) {
 //   - cfg：本次会话生效的阈值、概率和发送者规则。
 //
 // 前两个返回值依次表示是否触发，以及触发后是否改为打断。配置无效时返回错误且不改变窗口。
-func (r *repeater) reserve(key, sender string, item candidate, cfg config.Values) (trigger, interrupt bool, err error) {
+func (r *repeatState) reserve(key, sender string, item candidate, cfg config.Values) (trigger, interrupt bool, err error) {
 	threshold := cfg.Int(item.kind + "_threshold")
 	probability, interruptProbability := cfg.Float("reread_prob"), cfg.Float("interrupt_prob")
 	if threshold < 1 || probability < 0 || probability > 1 || interruptProbability < 0 || interruptProbability > 1 {
