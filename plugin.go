@@ -59,7 +59,7 @@ type candidate struct {
 func New() *sdk.Plugin {
 	p := sdk.NewPlugin()
 	state := &repeatState{sessions: make(map[string]*session)}
-	p.Raw().Priority(repetitionPriority).Permission(permission.Anyone).Handle(func(c *sdk.MessageContext) error {
+	p.Raw().ID("reread.message").Priority(repetitionPriority).Permission(permission.Anyone).Handle(func(c *sdk.MessageContext) error {
 		return handleMessage(c, state)
 	})
 	return p
