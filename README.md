@@ -2,7 +2,13 @@ English · [简体中文](README.zh-CN.md)
 
 # Reread for AlonaBot
 
-<a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
+<p align="center">
+  <a href="https://github.com/FlanChanXwO/alonabot-plugin-reread/actions/workflows/ci.yml"><img src="https://github.com/FlanChanXwO/alonabot-plugin-reread/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/AlonaBot-v0.6.0-22B8CF?style=flat-square" alt="AlonaBot Core v0.6.0"></a>
+  <a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
+</p>
 
 When group members repeat the same message, the bot can echo it or reply **打断！** instead. No chat command is needed.
 
