@@ -28,6 +28,6 @@ With the defaults, two group members taking turns sending the same text can trig
 
 Each eligible match has an 80% chance to trigger. Of those replies, 10% interrupt instead of echoing. For a quick test, set `text_threshold=2`, `reread_prob=1` and `interrupt_prob=0` in WebUI, then have two people send the same text once each.
 
-[Usage guide](docs/usage.md) · [Configuration and defaults](plugin_config_schema.json) · [Counter behavior](ARCHITECTURE.md) · [Development](docs/development.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Usage guide (Chinese)](docs/agent/usage.md) · [Configuration and defaults](plugin_config_schema.json) · [Counter behavior](ARCHITECTURE.md) · [Development (Chinese)](docs/agent/development.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 Inspired by [Zhalslar/astrbot_plugin_reread](https://github.com/Zhalslar/astrbot_plugin_reread) v2.0.0.

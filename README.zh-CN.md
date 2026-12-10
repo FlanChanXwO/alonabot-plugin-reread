@@ -28,6 +28,6 @@ alonabot pack . --target linux/amd64 --out dist
 
 达到阈值后，每次匹配有 80% 的概率回复；触发回复后，有 10% 的概率打断而非复读。想试一下，可在 WebUI 设置 `text_threshold=2`、`reread_prob=1`、`interrupt_prob=0`，再让两位群友各发一次相同文字。
 
-[使用指南](docs/usage.zh-CN.md) · [配置与默认值](plugin_config_schema.json) · [计数规则](ARCHITECTURE.md) · [开发指南](docs/development.zh-CN.md) · [参与贡献](CONTRIBUTING.zh-CN.md) · [MIT 许可](LICENSE)
+[使用指南](docs/agent/usage.md) · [配置与默认值](plugin_config_schema.json) · [计数规则](ARCHITECTURE.md) · [开发指南](docs/agent/development.md) · [参与贡献](CONTRIBUTING.zh-CN.md) · [MIT 许可](LICENSE)
 
 功能参考 [Zhalslar/astrbot_plugin_reread](https://github.com/Zhalslar/astrbot_plugin_reread) v2.0.0。

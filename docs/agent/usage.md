@@ -4,7 +4,7 @@
 
 ## 配置
 
-所有字段均支持会话 Profile，可在 WebUI 设置。完整类型和默认值见[配置声明](../plugin_config_schema.json)。
+所有字段均支持会话 Profile，可在 WebUI 设置。完整类型和默认值见[配置声明](../../plugin_config_schema.json)。
 
 | 字段 | 默认值 | 作用 |
 | --- | --- | --- |
@@ -18,4 +18,4 @@
 
 阈值须为正数，概率范围为 0～1。
 
-[安装与快速验证](../README.zh-CN.md) · [AlonaBot 文档](https://alonabot.github.io/)
+[安装与快速验证](../../README.zh-CN.md) · [AlonaBot 文档](https://alonabot.github.io/)
