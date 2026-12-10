@@ -1,27 +1,33 @@
-# 复读姬
+[English](README.md) · 简体中文
 
-同群不同用户连续发送相同的单段文字、图片或 QQ 表情，达到阈值后机器人按概率复读，也可以按概率回复“打断！”。
+# AlonaBot 复读姬
 
-`text_threshold`、`image_threshold`、`face_threshold` 分别控制阈值；`reread_prob` 与 `interrupt_prob` 取 0～1。`need_different` 要求相邻参与者不同。窗口按账号、群聊和消息类型隔离。群聊 @ 机器人、已消费命令、多片段消息跳过。
+<p align="center">
+  <a href="https://github.com/FlanChanXwO/alonabot-plugin-reread/actions/workflows/ci.yml"><img src="https://github.com/FlanChanXwO/alonabot-plugin-reread/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
+  <a href="#安装"><img src="https://img.shields.io/badge/AlonaBot-v0.6.0-22B8CF?style=flat-square" alt="AlonaBot Core v0.6.0"></a>
+  <a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
+</p>
 
-复读后清空窗口，最近已复读内容会持续去重，直到复读另一内容。图片读取入站字节生成内容指纹，窗口只保存指纹；发送时经 SDK 媒体上传，保留原图。状态只驻留当前插件进程，重启重新计数。
+群友重复发送同一条消息时，机器人可以跟着复读，也可能回复 **打断！**。不用输入命令。
 
-功能参考服务器现有的 `astrbot_plugin_reread` v2.0.0（元数据：Zhalslar/astrbot_plugin_reread），保留上游 MIT 许可。
+## 安装
 
-基于 AlonaBot Go SDK v0.6.0，使用同版本 CLI 构建：
+使用 Go 1.27.3 和 AlonaBot v0.6.0 CLI，按 Core 主机的平台打包（以 Linux x86-64 为例）：
 
-```fish
-alonabot check .
-alonabot test .
-alonabot pack . --target linux/amd64
+```sh
+alonabot pack . --target linux/amd64 --out dist
 ```
 
-管理页面中的插件配置支持中英文。会话差异在 AlonaBot 的分组配置中设置，字段均声明了 `profile: true`。群聊范围、黑白名单和用户禁用使用 Core 的现有管理功能。
+在 Core 主机的 WebUI 导入生成的归档，或运行 `alonabot install --archive <归档路径> --data-dir <Core 数据目录>`。
 
-## 工程与开发
+## 使用
 
-按账号、群和消息类型统计连续文字、图片和 QQ 表情，达到阈值后按概率复读或打断。
+默认情况下，两位群友轮流发送同一句话，第 4 条就有机会触发。图片按文件内容比对，阈值是 3 条；OneBot 11 表情按表情 ID 比对，阈值是 2 条。只统计群内单段消息。
 
-基于个人模板创建，工程维护方式沿用 RSS 插件。CI 和发行均使用 `go.mod` 锁定的 SDK 及其同版本 CLI。
+达到阈值后，每次匹配有 80% 的概率回复；触发回复后，有 10% 的概率打断而非复读。想试一下，可在 WebUI 设置 `text_threshold=2`、`reread_prob=1`、`interrupt_prob=0`，再让两位群友各发一次相同文字。
 
-[使用](docs/usage.zh-CN.md) · [开发](docs/development.zh-CN.md) · [架构](ARCHITECTURE.md) · [规范](docs/coding-standards.zh-CN.md) · [贡献](CONTRIBUTING.zh-CN.md)
+[使用指南](docs/agent/usage.md) · [配置与默认值](plugin_config_schema.json) · [计数规则](ARCHITECTURE.md) · [开发指南](docs/agent/development.md) · [参与贡献](CONTRIBUTING.zh-CN.md) · [MIT 许可](LICENSE)
+
+功能参考 [Zhalslar/astrbot_plugin_reread](https://github.com/Zhalslar/astrbot_plugin_reread) v2.0.0。
