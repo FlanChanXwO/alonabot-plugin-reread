@@ -21,9 +21,9 @@ import (
 
 const (
 	repetitionPriority int32 = -10 // 保留原 Raw 阶段中与其他处理器的相对次序。
-	textKind                 = "text"
-	imageKind                = "image"
-	faceKind                 = "face"
+	textCategory             = "text"
+	imageCategory            = "image"
+	faceCategory             = "face"
 )
 
 // window 记录该类型最近的内容、发送者与连续次数。
@@ -47,7 +47,7 @@ type repeatState struct {
 
 // candidate 保存一次消息匹配所需的指纹和发送所需的原始内容。
 type candidate struct {
-	kind        string
+	category    string
 	fingerprint string
 	segment     message.Segment // 文本和表情直接重发原片段。
 	image       []byte          // 仅在当前调用内保留图片字节，发送前重新上传。
@@ -81,7 +81,7 @@ func handleMessage(c *sdk.MessageContext, state *repeatState) error {
 	}
 
 	item, err := identify(c, payload.Chain[0])
-	if err != nil || item.kind == "" {
+	if err != nil || item.category == "" {
 		return err
 	}
 	key := event.AdapterInstanceID + "/" + event.Session
@@ -93,7 +93,7 @@ func handleMessage(c *sdk.MessageContext, state *repeatState) error {
 	if interrupt {
 		return c.Reply("打断！")
 	}
-	if item.kind == imageKind {
+	if item.category == imageCategory {
 		ref, err := media.Upload(c, bytes.NewReader(item.image), "")
 		if err != nil {
 			return err
@@ -115,7 +115,7 @@ func identify(ctx context.Context, segment message.Segment) (candidate, error) {
 	item := candidate{segment: segment}
 	switch value := segment.(type) {
 	case message.TextSegment:
-		item.kind, item.fingerprint = textKind, value.Text
+		item.category, item.fingerprint = textCategory, value.Text
 	case message.ImageSegment:
 		reader, err := media.Open(ctx, value.Source)
 		if err != nil {
@@ -125,7 +125,7 @@ func identify(ctx context.Context, segment message.Segment) (candidate, error) {
 		if err = errors.Join(err, reader.Close()); err != nil {
 			return candidate{}, err
 		}
-		item.kind, item.fingerprint, item.image = imageKind, fmt.Sprintf("%x", sha512.Sum512(data)), data
+		item.category, item.fingerprint, item.image = imageCategory, fmt.Sprintf("%x", sha512.Sum512(data)), data
 	case message.ExtensionSegment:
 		if value.AdapterID != "onebot11" || value.Name != "onebot11.face" || value.Version != 1 {
 			return candidate{}, nil
@@ -136,11 +136,11 @@ func identify(ctx context.Context, segment message.Segment) (candidate, error) {
 		if err := json.Unmarshal([]byte(value.PayloadJSON), &face); err != nil {
 			return candidate{}, fmt.Errorf("decode face: %w", err)
 		}
-		item.kind, item.fingerprint = faceKind, face.ID
+		item.category, item.fingerprint = faceCategory, face.ID
 	default:
 		return candidate{}, nil
 	}
-	item.fingerprint = item.kind + ":" + item.fingerprint
+	item.fingerprint = item.category + ":" + item.fingerprint
 	return item, nil
 }
 
@@ -153,7 +153,7 @@ func identify(ctx context.Context, segment message.Segment) (candidate, error) {
 //
 // 前两个返回值依次表示是否触发，以及触发后是否改为打断。配置无效时返回错误且不改变窗口。
 func (r *repeatState) reserve(key, sender string, item candidate, cfg config.Values) (trigger, interrupt bool, err error) {
-	threshold := cfg.Int(item.kind + "_threshold")
+	threshold := cfg.Int(item.category + "_threshold")
 	probability, interruptProbability := cfg.Float("reread_prob"), cfg.Float("interrupt_prob")
 	if threshold < 1 || probability < 0 || probability > 1 || interruptProbability < 0 || interruptProbability > 1 {
 		return false, false, errors.New("repetition thresholds must be positive and probabilities must be between zero and one")
@@ -165,12 +165,12 @@ func (r *repeatState) reserve(key, sender string, item candidate, cfg config.Val
 		group = &session{windows: make(map[string]window)}
 		r.sessions[key] = group
 	}
-	w := group.windows[item.kind]
+	w := group.windows[item.category]
 	if w.fingerprint != item.fingerprint || cfg.Bool("need_different") && w.sender == sender {
 		w.count = 0
 	}
 	w.fingerprint, w.sender, w.count = item.fingerprint, sender, min(w.count+1, int(threshold))
-	group.windows[item.kind] = w
+	group.windows[item.category] = w
 	if int64(w.count) < threshold || group.last == item.fingerprint || rand.Float64() >= probability {
 		return false, false, nil
 	}
