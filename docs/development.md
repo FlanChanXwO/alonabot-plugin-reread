@@ -22,4 +22,4 @@ alonabot check .
 alonabot test .
 ```
 
-Public-entry integration tests protect behavior and persisted state. Keep focused local probes in ignored *_local_test.go files. CI builds five platforms. Maintain SDK transitive requirements with go mod tidy. Live-platform checks need a separate test account.
+Public-entry integration tests cover group isolation, duplicates and managed media. Keep focused local probes in ignored *_local_test.go files. CI builds five platforms. Maintain SDK transitive requirements with go mod tidy. Live-platform checks need a separate test account.

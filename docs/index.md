@@ -1,6 +1,6 @@
 # Documentation
 
-- [Usage](usage.md): Commands and configuration.
+- [Usage](usage.md): Group-message handling and configuration.
 - [Development](development.md): Toolchain, shared skills and checks.
 - [Releasing](releasing.md): Packaging and authorized releases.
 - [Standards](coding-standards.md): Coding and test conventions.

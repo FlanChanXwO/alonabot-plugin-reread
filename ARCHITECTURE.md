@@ -1,13 +1,7 @@
-# 复读姬 架构 / Architecture
+# 复读处理 / Reread handling
 
-本页维护入口、依赖与状态所有者；调整职责或持久化语义时同步更新。This page owns entry points, dependency direction and state ownership.
+`cmd/alonabot-plugin-reread` 启动 SDK 进程。插件业务只在根目录的 `plugin.go`：`New` 为本实例注册一个消息兜底处理器。保留 `reread.message`、优先级 `-10` 与 Raw 阶段，使 Core 的命令和 Agent 阶段先获得消息。插件不对外注册聊天命令。
 
-进程入口 → 根包 New → internal/reread 的 Register → 业务函数。依赖只向 SDK、标准库和既有依赖流动。The executable calls the public New constructor, which creates an independent plugin and delegates registration to the internal package.
+`identify` 为文字、图片和 OneBot 11 表情产生指纹。`reserve` 按适配器实例与完整会话维护各类型的最近计数，持锁期间决定是否回复并清空计数。图片读取和发信不持锁；窗口不保存图片字节。发送失败也不会撤回已取得的资格。重启插件清空状态，没有数据库或迁移。
 
-internal/reread 按注册、消息／命令处理和业务操作分文件；只有实际需要的包。
-
-复读窗口仅在当前插件实例内存中，以账号实例和完整会话隔离；图片只缓存内容指纹。锁覆盖窗口更新与发送前占位。
-
-The internal package owns its business state and external effects; Core owns managed storage and scheduling lifecycles. Existing plugin IDs, configuration meanings and persisted formats are retained for same-name rebuilds. Group Guard uses a new identity and separate stage state.
-
-公开入口测试驱动真实 Core 与受管存储；外部服务使用本地 HTTP／Adapter 替身。编译检查依赖，审查检查职责与许可。Public-entry integration tests exercise the real Core and storage; platform fixtures are reported separately from live-platform use.
+The executable runs the SDK; the root package owns the fallback message handler and its per-instance, in-memory counters. It reserves the reply before sending so concurrent matching messages cannot send the same content twice in succession. Media I/O happens outside the lock. A send failure does not roll back the reservation.
