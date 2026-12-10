@@ -1,6 +1,6 @@
 # 复读姬 开发约定
 
-公开入口在根包 New；注册位于 internal/reread。按账号、群和消息类型统计连续文字、图片和 QQ 表情，达到阈值后按概率复读或打断。
+公开入口为 `plugin.go` 的 `New()`；消息注册与计数状态集中在同一文件。按账号、群和消息类型统计连续文字、图片和 QQ 表情，达到阈值后按概率复读或打断。
 
 按任务读取 [架构](ARCHITECTURE.md)、[编码规范](docs/agent/coding-standards.md)、[开发指南](docs/agent/development.md)、[贡献指南](CONTRIBUTING.zh-CN.md)和[文档索引](docs/agent/index.md)。共享技能由个人模板子模块提供，本仓文档定义实际路径和验证方式。
 
