@@ -8,6 +8,6 @@ Send the same single-segment text, image or OneBot face consecutively in a group
 
 ## Development
 
-Generated from FlanChanXwO/alonabot-plugin-template and organized like the RSS plugin. SDK updates use `@latest` in CI and release builds; build the CLI from the resolved SDK.
+Generated from FlanChanXwO/alonabot-plugin-template and organized like the RSS plugin. CI and release builds use the SDK pinned in `go.mod` and its matching CLI.
 
 [Usage](docs/usage.md) · [Development](docs/development.md) · [Architecture](ARCHITECTURE.md) · [Standards](docs/coding-standards.md) · [Contributing](CONTRIBUTING.md)

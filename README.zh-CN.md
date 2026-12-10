@@ -8,7 +8,7 @@
 
 功能参考服务器现有的 `astrbot_plugin_reread` v2.0.0（元数据：Zhalslar/astrbot_plugin_reread），保留上游 MIT 许可。
 
-基于 AlonaBot Go SDK v0.5.0，使用同版本 CLI 构建：
+基于 AlonaBot Go SDK v0.6.0，使用同版本 CLI 构建：
 
 ```fish
 alonabot check .
@@ -22,6 +22,6 @@ alonabot pack . --target linux/amd64
 
 按账号、群和消息类型统计连续文字、图片和 QQ 表情，达到阈值后按概率复读或打断。
 
-基于个人模板创建，工程维护方式沿用 RSS 插件。SDK 与 CI／发行使用 `@latest`，CLI 与实际解析的 SDK 匹配。
+基于个人模板创建，工程维护方式沿用 RSS 插件。CI 和发行均使用 `go.mod` 锁定的 SDK 及其同版本 CLI。
 
 [使用](docs/usage.zh-CN.md) · [开发](docs/development.zh-CN.md) · [架构](ARCHITECTURE.md) · [规范](docs/coding-standards.zh-CN.md) · [贡献](CONTRIBUTING.zh-CN.md)

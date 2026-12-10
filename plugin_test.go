@@ -17,7 +17,7 @@ type face struct {
 // TestRepetition 通过公开 New 与真实 Core 验证类型隔离、去重和入站图片上传。
 func TestRepetition(t *testing.T) {
 	p := New()
-	h := plugintest.Start(t, plugintest.Plugin(p), plugintest.Config(p, `{"text_threshold":2,"image_threshold":2,"face_threshold":2,"reread_prob":1,"interrupt_prob":0}`), plugintest.Adapter("onebot11", adapter.Extension[face]("onebot11.face", 1)))
+	h := plugintest.New(t).Plugin(p).Config(p, `{"text_threshold":2,"image_threshold":2,"face_threshold":2,"reread_prob":1,"interrupt_prob":0}`).Adapter("onebot11", adapter.Extension[face]("onebot11.face", 1)).Start()
 	a, b := plugintest.User{ID: "alice"}, plugintest.User{ID: "bob"}
 	chat := plugintest.Group("repeat")
 	h.Text(chat, a, "hello")
