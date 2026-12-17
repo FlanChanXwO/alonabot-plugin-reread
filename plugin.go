@@ -5,7 +5,6 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha512"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -13,6 +12,7 @@ import (
 	"sync"
 
 	"github.com/AlonaBot/AlonaBot/sdk"
+	"github.com/AlonaBot/AlonaBot/sdk/adapter"
 	"github.com/AlonaBot/AlonaBot/sdk/config"
 	"github.com/AlonaBot/AlonaBot/sdk/media"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
@@ -24,7 +24,15 @@ const (
 	textCategory             = "text"
 	imageCategory            = "image"
 	faceCategory             = "face"
+	oneBot11                 = adapter.Namespace("onebot11")
 )
+
+// face 只读取参与指纹计算的表情编号，复读时保留完整原始片段。
+type face struct {
+	ID string `json:"id"`
+}
+
+var faceFormat = message.Define[face](oneBot11).Name(faceCategory)
 
 // window 记录该类型最近的内容、发送者与连续次数。
 type window struct {
@@ -127,16 +135,15 @@ func identify(ctx context.Context, segment message.Segment) (candidate, error) {
 		}
 		item.category, item.fingerprint, item.image = imageCategory, fmt.Sprintf("%x", sha512.Sum512(data)), data
 	case message.ExtensionSegment:
-		if value.AdapterID != "onebot11" || value.Name != "onebot11.face" || value.Version != 1 {
+		key := faceFormat.Key()
+		if value.AdapterID != oneBot11.AdapterID() || value.Name != key.Name || value.Version != key.Version {
 			return candidate{}, nil
 		}
-		var face struct {
-			ID string `json:"id"`
-		}
-		if err := json.Unmarshal([]byte(value.PayloadJSON), &face); err != nil {
+		payload, err := faceFormat.Decode(value)
+		if err != nil {
 			return candidate{}, fmt.Errorf("decode face: %w", err)
 		}
-		item.category, item.fingerprint = faceCategory, face.ID
+		item.category, item.fingerprint = faceCategory, payload.ID
 	default:
 		return candidate{}, nil
 	}
@@ -152,7 +159,7 @@ func identify(ctx context.Context, segment message.Segment) (candidate, error) {
 //   - cfg：本次会话生效的阈值、概率和发送者规则。
 //
 // 前两个返回值依次表示是否触发，以及触发后是否改为打断。配置无效时返回错误且不改变窗口。
-func (r *repeatState) reserve(key, sender string, item candidate, cfg config.Values) (trigger, interrupt bool, err error) {
+func (r *repeatState) reserve(key, sender string, item candidate, cfg config.Config) (trigger, interrupt bool, err error) {
 	threshold := cfg.Int(item.category + "_threshold")
 	probability, interruptProbability := cfg.Float("reread_prob"), cfg.Float("interrupt_prob")
 	if threshold < 1 || probability < 0 || probability > 1 || interruptProbability < 0 || interruptProbability > 1 {
