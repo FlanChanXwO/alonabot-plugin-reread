@@ -6,7 +6,7 @@
   <a href="https://github.com/FlanChanXwO/alonabot-plugin-reread/actions/workflows/ci.yml"><img src="https://github.com/FlanChanXwO/alonabot-plugin-reread/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
   <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
-  <a href="#安装"><img src="https://img.shields.io/badge/AlonaBot-v0.6.0-22B8CF?style=flat-square" alt="AlonaBot Core v0.6.0"></a>
+  <a href="#安装"><img src="https://img.shields.io/badge/AlonaBot%20Protocol-3.0-22B8CF?style=flat-square" alt="AlonaBot component protocol 3.0"></a>
   <a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-reread.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
 </p>
 
@@ -14,13 +14,15 @@
 
 ## 安装
 
-使用 Go 1.27.3 和 AlonaBot v0.6.0 CLI，按 Core 主机的平台打包（以 Linux x86-64 为例）：
+从源码构建的插件仅支持**组件协议 3.0**。请用 `go.mod` 锁定的 SDK 构建 CLI，并成套升级 Core 和全部组件，不能混用协议 2 的包。
+
+使用 Go 1.27.3 和 配套的 AlonaBot CLI，按 Core 主机的平台打包（以 Linux x86-64 为例）：
 
 ```sh
 alonabot pack . --target linux/amd64 --out dist
 ```
 
-在 Core 主机的 WebUI 导入生成的归档，或运行 `alonabot install --archive <归档路径> --data-dir <Core 数据目录>`。
+在 Core 主机的 WebUI 导入生成的归档，或运行 `alonabot install <归档路径> --data-dir <Core 数据目录>`。
 
 ## 使用
 
