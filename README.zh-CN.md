@@ -22,7 +22,7 @@
 alonabot pack . --target linux/amd64 --out dist
 ```
 
-在 Core 主机的 WebUI 导入生成的归档，或运行 `alonabot install <归档路径> --data-dir <Core 数据目录>`。
+在 Core 主机的 WebUI 导入生成的归档，或运行 `alonabot plugin install <归档路径> --data-dir <Core 数据目录>`。
 
 ## 使用
 

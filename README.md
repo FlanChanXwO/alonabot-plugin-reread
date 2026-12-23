@@ -22,7 +22,7 @@ Use Go 1.27.3 and the matching AlonaBot CLI to package for your Core host (Linux
 alonabot pack . --target linux/amd64 --out dist
 ```
 
-Import the archive in WebUI, or run `alonabot install <archive> --data-dir <core-data-directory>` on the Core host.
+Import the archive in WebUI, or run `alonabot plugin install <archive> --data-dir <core-data-directory>` on the Core host.
 
 ## Use
 
