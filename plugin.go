@@ -13,6 +13,7 @@ import (
 
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/adapter"
+	"github.com/AlonaBot/AlonaBot/sdk/adapter/format"
 	"github.com/AlonaBot/AlonaBot/sdk/config"
 	"github.com/AlonaBot/AlonaBot/sdk/media"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
@@ -32,7 +33,7 @@ type face struct {
 	ID string `json:"id"`
 }
 
-var faceFormat = message.Define[face](oneBot11).Name(faceCategory)
+var faceFormat = format.Define[face](oneBot11).Name(faceCategory)
 
 // window 记录该类型最近的内容、发送者与连续次数。
 type window struct {
