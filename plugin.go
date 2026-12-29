@@ -18,10 +18,11 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk/media"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
 	"github.com/AlonaBot/AlonaBot/sdk/permission"
+	"github.com/AlonaBot/AlonaBot/sdk/rule"
 )
 
 const (
-	repetitionPriority int32 = -10 // 保留原 Raw 阶段中与其他处理器的相对次序。
+	repetitionPriority int32 = -10 // 先于默认优先级的消息处理器统计复读。
 	textCategory             = "text"
 	imageCategory            = "image"
 	faceCategory             = "face"
@@ -68,7 +69,8 @@ type candidate struct {
 func New() *sdk.Plugin {
 	p := sdk.NewPlugin()
 	state := &repeatState{sessions: make(map[string]*session)}
-	p.Raw().ID("reread.message").Priority(repetitionPriority).Permission(permission.Anyone).Handle(func(c *sdk.MessageContext) error {
+	p.OnMessage().ID("reread.message").Priority(repetitionPriority).
+		Permission(permission.Anyone).Rule(rule.NotCommand()).Handle(func(c *sdk.MessageContext) error {
 		return handleMessage(c, state)
 	})
 	return p
